@@ -1,0 +1,87 @@
+[
+  {
+    "id": "c1",
+    "title": "Python for Beginners",
+    "platform": "Coursera",
+    "category": "Programming",
+    "price": "Free",
+    "image": "https://source.unsplash.com/400x300/?python,code",
+    "link": "https://www.coursera.org/learn/python",
+    "description": "A gentle introduction to Python programming.",
+    "rating": 4.6,
+    "syllabus": ["Syntax & Variables", "Control Flow", "Functions", "Working with Data"]
+  },
+  {
+    "id": "c2",
+    "title": "Web Development Bootcamp",
+    "platform": "Udemy",
+    "category": "Web Development",
+    "price": "Paid",
+    "image": "https://source.unsplash.com/400x300/?web,developer",
+    "link": "https://www.udemy.com/course/the-complete-web-development-bootcamp/",
+    "description": "Full-stack web development with modern tools and frameworks.",
+    "rating": 4.7,
+    "syllabus": ["HTML & CSS", "JavaScript", "Node.js", "Databases"]
+  },
+  {
+    "id": "c3",
+    "title": "AI & Machine Learning Basics",
+    "platform": "edX",
+    "category": "AI",
+    "price": "Free",
+    "image": "https://source.unsplash.com/400x300/?ai,ml",
+    "link": "https://www.edx.org/learn/ai",
+    "description": "Introductory concepts in AI and ML for beginners.",
+    "rating": 4.5,
+    "syllabus": ["Intro to ML", "Supervised Learning", "Neural Nets", "Model Evaluation"]
+  },
+  {
+    "id": "udemy-001",
+    "title": "Web Dev Bootcamp",
+    "platform": "Udemy",
+    "category": "Web",
+    "price": "Paid",
+    "rating": 4.7,
+    "image": "https://source.unsplash.com/600x400/?coding,web",
+    "description": "Complete web dev course",
+    "syllabus": ["HTML", "CSS", "JS", "Node"],
+    "link": "https://www.udemy.com/"
+  },
+  {
+    "id": "coursera-001",
+    "title": "Machine Learning Foundations",
+    "platform": "Coursera",
+    "category": "AI",
+    "price": "Free/Paid",
+    "rating": 4.8,
+    "image": "https://source.unsplash.com/600x400/?machine-learning,ai",
+    "description": "Intro to ML algorithms and practice",
+    "syllabus": ["Linear Algebra", "Regression", "Classification", "Neural Nets"],
+    "link": "https://www.coursera.org/"
+  },
+  {
+    "id": "edx-001",
+    "title": "Data Science Essentials",
+    "platform": "edX",
+    "category": "Data",
+    "price": "Paid",
+    "rating": 4.5,
+    "image": "https://source.unsplash.com/600x400/?data,analysis",
+    "description": "Practical data science fundamentals",
+    "syllabus": ["Python", "Pandas", "Statistics", "Visualization"],
+    "link": "https://www.edx.org/"
+  },
+  {
+    "id": "pluralsight-001",
+    "title": "TypeScript from Scratch",
+    "platform": "Pluralsight",
+    "category": "Web",
+    "price": "Paid",
+    "rating": 4.6,
+    "image": "https://source.unsplash.com/600x400/?typescript,coding",
+    "description": "TypeScript fundamentals and advanced patterns",
+    "syllabus": ["Types", "Interfaces", "Generics", "Build"],
+    "link": "https://www.pluralsight.com/"
+    
+  }
+]

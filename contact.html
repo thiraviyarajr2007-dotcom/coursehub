@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — CourseHub</title>
+
+  <!-- (Optional) your global site CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ============================
+       Contact page — vibrant UI
+       ============================ */
+    :root{
+      --bg-a:#0b0820; --bg-b:#2b0b40;
+      --accent1:#ff5bff; --accent2:#50e6ff;
+      --glass: rgba(255,255,255,0.04);
+      --muted: #cbd7ea;
+      --card-radius:18px;
+      --maxw:1100px;
+    }
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue";-webkit-font-smoothing:antialiased}
+    body{
+      background:
+        radial-gradient(700px 420px at 8% 12%, rgba(255,91,255,0.12), transparent 8%),
+        radial-gradient(520px 320px at 94% 78%, rgba(80,230,255,0.08), transparent 6%),
+        linear-gradient(180deg,var(--bg-a),var(--bg-b));
+      color:var(--muted);
+      overflow-x:hidden;padding:36px;display:flex;justify-content:center;
+    }
+
+    /* decorative orbs */
+    .orb{position:fixed;border-radius:50%;filter:blur(40px) saturate(120%);opacity:.9;mix-blend-mode:screen;pointer-events:none;z-index:0}
+    .orb.o1{width:640px;height:640px;left:-200px;top:-160px;background:linear-gradient(180deg,var(--accent1),rgba(255,91,255,0.18));animation:float1 14s ease-in-out infinite}
+    .orb.o2{width:520px;height:520px;right:-160px;bottom:-180px;background:linear-gradient(180deg,var(--accent2),rgba(80,230,255,0.14));animation:float2 16s ease-in-out infinite}
+    @keyframes float1{0%{transform:translateY(0)}50%{transform:translateY(-22px)}100%{transform:translateY(0)}}
+    @keyframes float2{0%{transform:translateY(0)}50%{transform:translateY(18px)}100%{transform:translateY(0)}}
+
+    /* layout */
+    .page { width:100%; max-width:var(--maxw); padding:24px; position:relative; z-index:2; }
+    .topbar{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+    .logo{font-weight:700;color:#fff}
+    .hero{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+    .title {display:flex;align-items:center;gap:12px}
+    .phone-ico{width:56px;height:56px;border-radius:12px;background:linear-gradient(90deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:#061426;font-size:28px;box-shadow:0 12px 40px rgba(34,209,255,0.08);transform:translateY(-6px);animation:pop .9s ease}
+    @keyframes pop{0%{transform:translateY(-20px) scale(.9);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+
+    h1{font-size:34px;margin:0;color:#fff}
+    p.lead{margin:8px 0 18px;color:var(--muted);max-width:640px}
+
+    /* grid columns */
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:22px;align-items:start}
+    @media (max-width:980px){ .grid{grid-template-columns:1fr} }
+
+    /* contact card */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--card-radius);padding:18px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 30px 90px rgba(2,6,23,0.6);
+      transition:transform .18s, box-shadow .18s; position:relative; overflow:hidden;
+    }
+    .card:hover{transform:translateY(-6px); box-shadow:0 50px 140px rgba(2,6,23,0.72)}
+
+    /* floating label input */
+    .field{position:relative;margin-bottom:12px}
+    .control{
+      display:flex;align-items:center;gap:10px;background:var(--glass);border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.04);
+      transition:all .18s;
+    }
+    .control:focus-within{box-shadow:0 14px 40px rgba(80,230,255,0.06); transform:translateY(-3px); border-color: rgba(80,230,255,0.25)}
+    input, textarea{
+      background:transparent;border:none;color:#fff;font-size:15px;width:100%;outline:none;
+    }
+    textarea{min-height:110px;resize:vertical;padding-top:6px}
+
+    .label-floating{position:absolute;left:14px;top:14px;color:rgba(255,255,255,0.6);transition:all .16s;pointer-events:none}
+    .control.filled + .label-floating, .control:focus-within + .label-floating{transform:translateY(-26px) scale(.86); color:var(--accent1)}
+
+    /* helper and small text */
+    .muted{font-size:13px;color:rgba(255,255,255,0.7)}
+
+    /* submit button with loader */
+    .actions{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:8px}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#061426;border:none;padding:10px 14px;border-radius:12px;font-weight:800;cursor:pointer;box-shadow:0 12px 40px rgba(155,77,255,0.12);transition:transform .12s}
+    .btn-primary:active{transform:translateY(1px)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:8px 12px;border-radius:10px}
+
+    .loader{display:inline-block;height:12px;width:12px;border-radius:50%;background:#fff;opacity:0;transform:scale(.6);animation:dotPulse 1s infinite}
+    @keyframes dotPulse{0%{opacity:0;transform:scale(.6)}50%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+
+    /* right panel (map/contact info) */
+    .right-panel{display:flex;flex-direction:column;gap:12px}
+    .map {
+      height:220px;border-radius:12px;background:
+      linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      display:flex;align-items:center;justify-content:center;color:var(--muted); overflow:hidden;
+      transition:transform .18s;
+    }
+    .map:hover{transform:translateY(-6px) scale(1.01)}
+    .info {padding:12px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+
+    /* confetti canvas overlay */
+    canvas.confetti{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+
+    /* success toast */
+    .toast{position:fixed;right:24px;bottom:24px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#061426;padding:12px 16px;border-radius:12px;font-weight:700;box-shadow:0 12px 40px rgba(0,0,0,0.4);opacity:0;transform:translateY(20px);transition:all .28s;z-index:999}
+    .toast.show{opacity:1;transform:none}
+
+    /* small responsive */
+    @media (max-width:980px){ .hero{flex-direction:column;align-items:flex-start} }
+  </style>
+</head>
+<body>
+  <!-- background orbs -->
+  <div class="orb o1" aria-hidden="true"></div>
+  <div class="orb o2" aria-hidden="true"></div>
+
+  <!-- confetti canvas -->
+  <canvas id="conf" class="confetti" aria-hidden="true"></canvas>
+
+  <main class="page" role="main">
+    <div class="topbar">
+      <div class="logo">CourseHub</div>
+    </div>
+
+    <header class="hero" role="banner" aria-labelledby="contactTitle">
+      <div class="title">
+        <div class="phone-ico" aria-hidden="true">📞</div>
+        <div>
+          <h1 id="contactTitle">Contact Us</h1>
+          <p class="lead">Have a question, suggestion or partnership idea? Send us a message — we reply quickly.</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid" role="region" aria-label="Contact form and details">
+      <!-- left: form -->
+      <section class="card" aria-labelledby="formTitle">
+        <h2 id="formTitle" style="margin-top:0;color:#fff">Get in touch</h2>
+        <p class="muted" style="margin-top:0">Fill the form below — we read every message.</p>
+
+        <form id="contactForm" novalidate>
+          <div class="field">
+            <div id="ctl-name" class="control">
+              <input id="name" name="name" type="text" autocomplete="name" />
+            </div>
+            <label class="label-floating">Your Name</label>
+          </div>
+
+          <div class="field">
+            <div id="ctl-email" class="control">
+              <input id="email" name="email" type="email" autocomplete="email" />
+            </div>
+            <label class="label-floating">Your Email</label>
+          </div>
+
+          <div class="field">
+            <div id="ctl-msg" class="control" style="align-items:flex-start">
+              <textarea id="message" name="message" placeholder=""></textarea>
+            </div>
+            <label class="label-floating">Your Message</label>
+          </div>
+
+          <div id="formError" class="muted" style="display:none;color:#ffb3b3;margin-bottom:8px"></div>
+
+          <div class="actions">
+            <div>
+              <button id="sendBtn" class="btn-primary" type="submit">Send Message <span id="dot" class="loader" aria-hidden="true"></span></button>
+            </div>
+            <div>
+              <button type="button" id="clearBtn" class="btn-ghost">Clear</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- right: map + info -->
+      <aside class="right-panel">
+        <div class="map" role="img" aria-label="Map placeholder - our headquarters">
+          <!-- simple animated map placeholder; replace with iframe if you want -->
+          <svg width="160" viewBox="0 0 64 64" aria-hidden="true" style="opacity:0.7;filter:drop-shadow(0 6px 18px rgba(0,0,0,0.5))">
+            <circle cx="32" cy="28" r="10" fill="rgba(255,255,255,0.05)"></circle>
+            <path d="M32 12c5 0 9 4 9 9 0 6-9 19-9 19s-9-13-9-19c0-5 4-9 9-9z" fill="rgba(255,255,255,0.09)"></path>
+            <circle cx="32" cy="25" r="3" fill="white"></circle>
+          </svg>
+          <div style="position:absolute;bottom:12px;left:12px;color:var(--muted);font-size:13px">Headquarters • Chennai</div>
+        </div>
+
+        <div class="info card" style="padding:12px;display:flex;flex-direction:column;gap:8px">
+          <div><strong style="color:#fff">Email</strong><div class="muted">support@coursehub.example</div></div>
+          <div><strong style="color:#fff">Phone</strong><div class="muted">+91 98765 43210</div></div>
+          <div><strong style="color:#fff">Office</strong><div class="muted">Rathinam Technical Campus, Coimbatore</div></div>
+        </div>
+
+        <div class="card muted" style="padding:12px;text-align:center">Prefer privacy? <a href="privacy.html" style="color:var(--accent2)">View privacy policy</a></div>
+      </aside>
+    </div>
+
+    <footer style="margin-top:20px;color:var(--muted)">© 2025 Course Learning Hub — All Rights Reserved</footer>
+  </main>
+
+  <!-- toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Message sent. Thank you!</div>
+
+  <script>
+  /* ===============================
+     Contact form interactions + confetti
+     =============================== */
+
+  // small helpers
+  const $id = id => document.getElementById(id);
+  const qs = s => document.querySelector(s);
+  const qsa = s => Array.from(document.querySelectorAll(s));
+
+  // floating label helpers
+  function syncFilled(input, controlId){
+    const ctl = document.getElementById(controlId);
+    if(!ctl) return;
+    input.addEventListener('input', ()=> ctl.classList.toggle('filled', !!input.value));
+    ctl.classList.toggle('filled', !!input.value);
+  }
+  syncFilled($id('name'), 'ctl-name');
+  syncFilled($id('email'), 'ctl-email');
+  syncFilled($id('message'), 'ctl-msg');
+
+  // simple validation
+  function validate(){
+    const name = $id('name').value.trim();
+    const email = $id('email').value.trim();
+    const msg = $id('message').value.trim();
+    const errEl = $id('formError');
+    errEl.style.display = 'none';
+    if(!name || !email || !msg){
+      errEl.textContent = 'Please complete all fields.';
+      errEl.style.display = 'block';
+      return false;
+    }
+    const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailRx.test(email)){
+      errEl.textContent = 'Please enter a valid email address.';
+      errEl.style.display = 'block';
+      return false;
+    }
+    return true;
+  }
+
+  // confetti simple implementation (small lightweight)
+  function runConfetti(){
+    const canvas = $id('conf');
+    const ctx = canvas.getContext('2d');
+    let w = canvas.width = innerWidth;
+    let h = canvas.height = innerHeight;
+    const pieces = [];
+    for(let i=0;i<90;i++){
+      pieces.push({
+        x: Math.random()*w,
+        y: -Math.random()*h,
+        vx: (Math.random()-0.5)*6,
+        vy: 2 + Math.random()*6,
+        size: 6 + Math.random()*8,
+        color: i%2 ? '#ff5bff' : '#50e6ff',
+        rot: Math.random()*360,
+        vr: (Math.random()-0.5)*8
+      });
+    }
+    let t=0;
+    function frame(){
+      t++;
+      ctx.clearRect(0,0,w,h);
+      pieces.forEach(p=>{
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.07; // gravity
+        p.rot += p.vr;
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(p.rot*Math.PI/180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+        ctx.restore();
+      });
+      // stop after some frames
+      if(t < 160) requestAnimationFrame(frame);
+      else { ctx.clearRect(0,0,w,h); }
+    }
+    frame();
+    // resize handler
+    window.addEventListener('resize', ()=>{ canvas.width = innerWidth; canvas.height = innerHeight; });
+  }
+
+  // toast helpers
+  function showToast(){
+    const t = $id('toast');
+    t.classList.add('show');
+    setTimeout(()=> t.classList.remove('show'), 2400);
+  }
+
+  // form submit handler
+  (function(){
+    const form = $id('contactForm');
+    const sendBtn = $id('sendBtn');
+    const dot = $id('dot');
+    const clearBtn = $id('clearBtn');
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!validate()) return;
+
+      // UI: loading
+      sendBtn.classList.add('loading'); dot.style.opacity = 1;
+
+      // simulate send (replace with real fetch to server)
+      setTimeout(()=> {
+        // store into demo localStorage messages
+        const msgs = JSON.parse(localStorage.getItem('ch_msgs') || '[]');
+        msgs.push({ name: $id('name').value.trim(), email: $id('email').value.trim(), msg: $id('message').value.trim(), ts: Date.now() });
+        localStorage.setItem('ch_msgs', JSON.stringify(msgs));
+
+        // success UI
+        dot.style.opacity = 0; sendBtn.classList.remove('loading');
+        // show confetti + toast
+        runConfetti(); showToast();
+
+        // small ripple feedback on the button
+        sendBtn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.02)' }, { transform: 'scale(1)' }], { duration: 420 });
+
+        // clear form after short delay
+        setTimeout(()=> {
+          form.reset();
+          // clear filled states
+          ['ctl-name','ctl-email','ctl-msg'].forEach(id => {
+            const c = document.getElementById(id); if(c) c.classList.remove('filled');
+          });
+        }, 800);
+      }, 900);
+    });
+
+    // clear button
+    clearBtn.addEventListener('click', ()=>{
+      form.reset();
+      ['ctl-name','ctl-email','ctl-msg'].forEach(id => { const c=document.getElementById(id); if(c) c.classList.remove('filled'); });
+      $id('formError').style.display = 'none';
+    });
+
+  })();
+
+  // reduce animation for users who prefer reduced motion
+  (function(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      document.querySelectorAll('.orb').forEach(e => e.style.animation = 'none');
+    }
+  })();
+  </script>
+  <script src="js/include-header.js"></script>
+
+</body>
+</html>

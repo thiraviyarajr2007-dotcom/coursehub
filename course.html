@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Course - Course Hub</title>
+
+  <!-- Fonts & CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="header" data-aos="fade-down">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">CourseHub</a>
+
+      <form id="globalSearch" class="search-form" role="search" aria-label="Search courses">
+        <input id="globalSearchInput" placeholder="Search for courses, skills, or instructors" aria-label="Search courses">
+        <button aria-label="Search">🔍</button>
+      </form>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="courses.html" class="active">Courses</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#" class="btn btn-outline">Log in</a>
+        <a href="#" class="btn">Sign up</a>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT (Replaced Section) -->
+  <main class="container">
+    <div class="detail-hero" data-aos="fade-up">
+      <img class="detail-cover" src="images/sample-course.jpg" alt="Course Image">
+      <div class="detail-meta">
+        <h1>Course Title Here</h1>
+        <p class="muted">Platform • Category • 4.7 ★</p>
+        <p>Short description about the course. This section will be dynamically filled by JS.</p>
+        <div class="detail-ctas">
+          <a href="#" class="btn">Go to Course</a>
+          <button id="favBtn" class="btn btn-outline">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <section class="syllabus card" data-aos="fade-up">
+        <h3>Syllabus</h3>
+        <ul>
+          <li>Module 1 — Intro</li>
+          <li>Module 2 — Basics</li>
+          <li>Module 3 — Project</li>
+        </ul>
+      </section>
+
+      <aside class="sidebar" data-aos="fade-left">
+        <div class="instructor card">
+          <img src="images/instructor.jpg" alt="Instructor">
+          <h4>Instructor Name</h4>
+          <p class="muted">Senior Developer • 120k students</p>
+        </div>
+
+        <div class="reviews card">
+          <h4>Reviews</h4>
+          <div id="reviewsList"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" data-aos="fade-up">
+    <p>© 2025 Course Learning Hub — All Rights Reserved</p>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true });
+  </script>
+
+  <script src="js/main.js"></script>
+  <script src="js/courseDetail.js"></script>
+  <script src="js/include-header.js"></script>
+
+</body>
+</html>

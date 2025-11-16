@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Create account — CourseHub</title>
+
+  <!-- Use your main CSS too (optional) -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ---------- Theme tokens ---------- */
+    :root{
+      --bg-1: #0b0f1a;
+      --bg-2: #1b0330;
+      --accent-a: #ff4dff;
+      --accent-b: #6b9cff;
+      --glass: rgba(255,255,255,0.04);
+      --muted: #cbd6ea;
+      --radius: 16px;
+    }
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue";-webkit-font-smoothing:antialiased}
+    body{
+      background:
+        radial-gradient(600px 400px at 10% 10%, rgba(255,77,255,0.12), transparent 8%),
+        radial-gradient(500px 350px at 90% 80%, rgba(107,156,255,0.08), transparent 6%),
+        linear-gradient(180deg,var(--bg-1), var(--bg-2));
+      color:var(--muted);
+      display:flex;align-items:center;justify-content:center;padding:36px;
+      overflow:hidden;
+    }
+
+    /* ---------- moving orbs / polygons ---------- */
+    .decor { position: absolute; inset:0; pointer-events:none; z-index:0; }
+    .orb{ position:absolute;border-radius:50%;filter:blur(36px);opacity:0.85;mix-blend-mode:screen; animation: float 8s ease-in-out infinite; }
+    .orb.o1{width:520px;height:520px;left:-150px;top:-120px;background:linear-gradient(180deg,#ff4dff,#ff6bb3); animation-duration:12s}
+    .orb.o2{width:420px;height:420px;right:-120px;bottom:-140px;background:linear-gradient(180deg,#6b9cff,#00e0ff); animation-duration:14s; animation-direction:reverse}
+    @keyframes float {0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(6deg)}100%{transform:translateY(0) rotate(0)}}
+
+    /* geometric animated strip */
+    .strip{ position:absolute;left:-20%;bottom:-10%;width:160%;height:220px;background: repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 60px); transform:skewY(-6deg);opacity:0.05;animation: pan 12s linear infinite; }
+    @keyframes pan{100%{transform:translateX(-12%) skewY(-6deg)}}
+
+    /* ---------- card layout ---------- */
+    .wrap{ width:100%;max-width:980px;z-index:10;display:grid;grid-template-columns:1fr 460px;gap:28px;align-items:center; padding:18px; }
+    @media (max-width:980px){ .wrap{grid-template-columns:1fr; padding:12px} }
+
+    .left{ padding:36px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.006)); border:1px solid rgba(255,255,255,0.03);box-shadow:0 30px 90px rgba(2,6,23,0.55);overflow:hidden; }
+    .left h1{color:#fff;margin:0 0 6px;font-size:28px}
+    .left p{color:rgba(255,255,255,0.85);line-height:1.5}
+
+    .right{ padding:22px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.04);box-shadow:0 30px 80px rgba(2,6,23,0.55);backdrop-filter:blur(6px); }
+
+    /* animated entrance */
+    .card-entrance{animation: entrance .8s cubic-bezier(.2,.9,.2,1)}
+    @keyframes entrance{from{opacity:0;transform:translateY(18px) scale(.995)}to{opacity:1;transform:none}}
+
+    /* ---------- fancy form ---------- */
+    form{display:flex;flex-direction:column;gap:12px}
+    .field{position:relative}
+    label.f{display:block;font-size:13px;color:rgba(255,255,255,0.85);margin-bottom:8px}
+    .field .control{ display:flex;align-items:center;gap:8px;background:var(--glass);border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.04); transition: all .22s cubic-bezier(.2,.9,.2,1); }
+    .field .control:focus-within{ box-shadow:0 12px 40px rgba(107,156,255,0.08); transform:translateY(-3px); border-color:rgba(107,156,255,0.36) }
+    input[type="text"], input[type="email"], input[type="password"]{background:transparent;border:none;color:#fff;font-size:15px;width:100%;outline:none}
+    input::placeholder{color:rgba(255,255,255,0.35)}
+
+    /* floating label micro */
+    .float-label{ position:absolute;left:14px;top:14px;font-size:13px;color:rgba(255,255,255,0.45);pointer-events:none; transform-origin:left top;transition:all .18s cubic-bezier(.2,.9,.2,1); }
+    .control.filled + .float-label, .control:focus-within + .float-label{ transform: translateY(-26px) scale(.86); color:var(--accent-a) }
+
+    /* password strength bar */
+    .strength{height:8px;border-radius:999px;background:rgba(255,255,255,0.04);overflow:hidden;margin-top:6px}
+    .strength > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent-a),var(--accent-b));transition:width .36s ease}
+
+    /* submit animation */
+    .row-cta{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:8px}
+    .btn{ background:linear-gradient(90deg,var(--accent-a),var(--accent-b));color:#fff;padding:10px 16px;border-radius:12px;border:none;font-weight:800;cursor:pointer; box-shadow:0 12px 36px rgba(107,156,255,0.12); transition:transform .12s, box-shadow .12s, opacity .12s; }
+    .btn:active{ transform: translateY(1px) scale(.998) }
+    .btn.loading{ opacity:0.9; pointer-events:none; transform:scale(.995) }
+    .btn .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-left:6px;opacity:0;transform:translateY(-2px);animation:blink 1s infinite}
+    @keyframes blink{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+
+    .secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:8px 12px;border-radius:10px}
+
+    /* success confetti micro */
+    .success-banner{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:linear-gradient(90deg,rgba(0,255,175,0.06),rgba(143,47,255,0.04));color:#c4ffe6;margin-top:10px;display:none}
+
+    /* subtle helper */
+    .muted{font-size:13px;color:rgba(255,255,255,0.6)}
+    a.cta-link{color:var(--accent-b);font-weight:700;text-decoration:none}
+
+    /* ALERT STYLES (new) */
+    .alert { display: none; padding: 12px 16px; border-radius: 12px; margin-top: 10px; font-size: 14px; animation: fadeIn .24s ease; }
+    .alert.error { background: rgba(255, 50, 50, 0.12); border: 1px solid rgba(255, 50, 50, 0.25); color: #ffb3b3; }
+    .alert.success { background: rgba(0, 255, 175, 0.06); border: 1px solid rgba(0, 255, 175, 0.16); color: #baffec; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* responsive */
+    @media (max-width:640px){
+      .wrap{grid-template-columns:1fr}
+      .left{order:2}
+      .right{order:1}
+    }
+  </style>
+</head>
+<body>
+  <!-- decorative -->
+  <div class="decor" aria-hidden="true">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="strip"></div>
+  </div>
+
+  <!-- page content -->
+  <div class="wrap">
+    <section class="left card-entrance" aria-hidden="false">
+      <h1>Create account</h1>
+      <p>Join CourseHub — get personalised recommendations and saved courses. This signup page is unique, animated and built to delight.</p>
+
+      <div style="margin-top:18px;color:var(--muted)">
+        <strong>Why join?</strong>
+        <ul style="margin-top:8px;line-height:1.6">
+          <li>Save favourite courses</li>
+          <li>Track progress and certificates</li>
+          <li>Get curated course recommendations</li>
+        </ul>
+      </div>
+
+      <div style="margin-top:22px">
+        <a class="cta-link" href="login.html">Already have an account? Sign in →</a>
+      </div>
+    </section>
+
+    <aside class="right card-entrance" aria-hidden="false">
+      <form id="signupForm" novalidate>
+        <div class="field">
+          <div class="control" id="c-name">
+            <input id="su-name" name="name" type="text" placeholder=" " autocomplete="name" required>
+          </div>
+          <label class="float-label">Full name</label>
+        </div>
+
+        <div class="field">
+          <div class="control" id="c-email">
+            <input id="su-email" name="email" type="email" placeholder=" " autocomplete="email" required>
+          </div>
+          <label class="float-label">Email</label>
+        </div>
+
+        <div class="field">
+          <div class="control" id="c-pass" style="position:relative">
+            <input id="su-pass" name="password" type="password" placeholder=" " autocomplete="new-password" required>
+            <button id="toggleShow" type="button" class="secondary" style="margin-left:8px;">Show</button>
+          </div>
+          <label class="float-label">Password</label>
+          <div class="strength" aria-hidden="true"><i id="strengthBar"></i></div>
+          <div class="muted" style="margin-top:6px;font-size:13px">Use at least 6 characters. Mix letters & numbers for stronger password.</div>
+        </div>
+
+        <div class="field">
+          <div class="control" id="c-pass2">
+            <input id="su-pass2" name="password2" type="password" placeholder=" " autocomplete="new-password" required>
+          </div>
+          <label class="float-label">Confirm password</label>
+        </div>
+
+        <!-- Inline alerts (added) -->
+        <div id="formError" class="alert error" role="alert" aria-live="assertive"></div>
+        <div id="formSuccess" class="alert success" role="status" aria-live="polite"></div>
+
+        <div id="signupMsg" class="success-banner" role="status" aria-live="polite">
+          <strong>Nice — account created!</strong>
+        </div>
+
+        <div class="row-cta">
+          <button id="signup-btn" class="btn" type="submit">Create account <span class="dot"></span></button>
+          <a class="secondary" href="index.html">Skip for now</a>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <!-- JavaScript: UI + integrate with js/auth.js initSignup -->
+  <script>
+    // helpers
+    const $ = q => document.querySelector(q);
+    const byId = id => document.getElementById(id);
+    const el = id => byId(id);
+    const form = el('signupForm');
+
+    // ALERT helpers (new)
+    function showError(msg){
+      const e = el('formError');
+      const s = el('formSuccess');
+      if(s) s.style.display = 'none';
+      if(!e) return;
+      e.textContent = msg || '';
+      e.style.display = msg ? 'block' : 'none';
+      // auto-hide after 6s
+      if(msg) { clearTimeout(e._t); e._t = setTimeout(()=> e.style.display = 'none', 6000); }
+    }
+    function showSuccess(msg){
+      const e = el('formError');
+      const s = el('formSuccess');
+      if(e) e.style.display = 'none';
+      if(!s) return;
+      s.textContent = msg || '';
+      s.style.display = msg ? 'block' : 'none';
+      // auto-hide after 4s
+      if(msg) { clearTimeout(s._t); s._t = setTimeout(()=> s.style.display = 'none', 4000); }
+    }
+
+    // float label behavior: add .filled to control when input has value
+    function syncFilled(input, controlId){
+      const ctl = byId(controlId);
+      if(!ctl) return;
+      input.addEventListener('input', ()=> {
+        ctl.classList.toggle('filled', !!input.value);
+      });
+      // initial state
+      ctl.classList.toggle('filled', !!input.value);
+    }
+
+    // password strength (very simple)
+    function scorePassword(p){
+      if(!p) return 0;
+      let score = 0;
+      if(p.length >= 6) score += 1;
+      if(/[A-Z]/.test(p)) score += 1;
+      if(/[0-9]/.test(p)) score += 1;
+      if(/[^A-Za-z0-9]/.test(p)) score += 1;
+      return score; // 0..4
+    }
+    function updateStrength(p){
+      const s = scorePassword(p);
+      const bar = el('strengthBar');
+      const percent = (s / 4) * 100;
+      if(bar) bar.style.width = percent + '%';
+      // color switch
+      if(s <= 1) bar.style.background = 'linear-gradient(90deg,#ff3b3b,#ff9f3b)';
+      else if(s === 2) bar.style.background = 'linear-gradient(90deg,#ff9f3b,#ffd24d)';
+      else if(s === 3) bar.style.background = 'linear-gradient(90deg,#7be16a,#00e0ff)';
+      else bar.style.background = 'linear-gradient(90deg,#00e0ff,#8f2fff)';
+    }
+
+    // show/hide password
+    (function(){
+      const toggle = el('toggleShow');
+      const pass = el('su-pass');
+      const pass2 = el('su-pass2');
+      if(!toggle || !pass || !pass2) return;
+      toggle.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const type = pass.type === 'password' ? 'text' : 'password';
+        pass.type = type; pass2.type = type;
+        toggle.textContent = type === 'password' ? 'Show' : 'Hide';
+      });
+      pass.addEventListener('input', ()=> updateStrength(pass.value));
+    })();
+
+    // wire floating label states
+    syncFilled(el('su-name'), 'c-name');
+    syncFilled(el('su-email'), 'c-email');
+    syncFilled(el('su-pass'), 'c-pass');
+    syncFilled(el('su-pass2'), 'c-pass2');
+
+    // small utility to show banner and focus it for screen-readers
+    function showBanner(){
+      const b = el('signupMsg');
+      if(!b) return;
+      b.style.display = 'flex';
+      b.setAttribute('tabindex','-1');
+      b.focus();
+      // hide after 2.2s
+      setTimeout(()=> {
+        b.style.display = 'none';
+        b.removeAttribute('tabindex');
+      }, 2200);
+    }
+
+    // main signup handling:
+    // - uses window.initSignup() from js/auth.js if available
+    // - else uses backend POST /api/auth/signup
+    (function(){
+      // try to use existing initSignup (recommended)
+      if(window.initSignup && typeof window.initSignup === 'function'){
+        // call it to attach its handlers to the page (it expects ids used earlier)
+        window.initSignup();
+        return;
+      }
+
+      // NEW: safe signup that calls backend
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        showError(''); showSuccess('');
+        const name = el('su-name').value.trim();
+        const email = el('su-email').value.trim().toLowerCase();
+        const pass = el('su-pass').value;
+        const pass2 = el('su-pass2').value;
+        const btn = el('signup-btn');
+
+        // basic validation (client-side)
+        if(!name || !email || !pass || !pass2){
+          showError('Please fill all fields.');
+          return;
+        }
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+          showError('Please enter a valid email.');
+          return;
+        }
+        if(pass.length < 6){
+          showError('Password must be at least 6 characters.');
+          return;
+        }
+        if(pass !== pass2){
+          showError('Passwords do not match.');
+          return;
+        }
+
+        // UI: loading state
+        btn.classList.add('loading');
+        btn.disabled = true;
+
+        try {
+          const payload = { name, email, password: pass };
+
+          // adjust URL if your backend is on another host/port
+          const res = await fetch('/api/auth/signup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            credentials: 'include' // optional: include cookies if your server sets any
+          });
+
+          const data = await res.json();
+
+          if (!res.ok) {
+            // show backend message or generic error
+            showError(data?.message || 'Signup failed. Try again.');
+            btn.classList.remove('loading');
+            btn.disabled = false;
+            return;
+          }
+
+          // success
+          showSuccess('Account created — redirecting to login...');
+          showBanner(); // your banner animation
+          setTimeout(()=> {
+            btn.classList.remove('loading');
+            btn.disabled = false;
+            // redirect to login (or auto-login depending on server)
+            location.href = 'login.html';
+          }, 900);
+
+        } catch (err) {
+          console.error(err);
+          showError('Network error — please try again.');
+          btn.classList.remove('loading');
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+  <script src="js/include-header.js"></script>
+
+</body>
+</html>
